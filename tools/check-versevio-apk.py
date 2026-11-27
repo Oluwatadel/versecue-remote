@@ -9,13 +9,15 @@ def check(ok,description):
  print('PASS '+description)
 badging=aapt('dump','badging',str(apk))
 check("application-label:'verseVIO Remote'" in badging,'verseVIO application name')
-check("versionCode='7'" in badging and "versionName='1.2.1'" in badging,'version 1.2.1 / build 7')
+check("versionCode='8'" in badging and "versionName='1.0.0'" in badging,'version 1.0.0 / build 8')
 check("native-code: 'arm64-v8a'" in badging,'ARM64 native package')
 check('application-debuggable' not in badging,'release app is not debuggable')
 manifest=aapt('dump','xmltree',str(apk),'AndroidManifest.xml')
 main=manifest.split('com.versecue.remote.MainActivity',1)[1].split('E: activity',1)[0]
 check('android:screenOrientation(0x0101001e)=(type 0x10)0x0' in main,'main activity is landscape')
 check('android.permission.ACCESS_LOCAL_NETWORK' in manifest,'local network permission retained')
+check('android.permission.RECORD_AUDIO' in manifest and 'android.permission.MODIFY_AUDIO_SETTINGS' in manifest,'explicit microphone permissions are present')
+check('1.0.0-native8' in aapt('dump','--values','resources',str(apk)),'native-compatible update runtime is embedded')
 check('android:usesCleartextTraffic(0x010104ec)=(type 0x12)0x0' in manifest,'global cleartext remains disabled')
 check('expo.modules.updates.CODE_SIGNING_CERTIFICATE' in manifest and 'BEGIN CERTIFICATE' in manifest,'native update certificate is embedded')
 check('https://verse-cue-web.vercel.app/api/updates/mobile' in manifest,'native update URL is configured')
@@ -24,7 +26,7 @@ check(all(line in manifest for line in certificate_lines),'APK contains the exac
 check('expo.modules.updates.EXPO_UPDATES_LAUNCH_WAIT_MS' in manifest,'nonblocking update startup setting exists')
 with zipfile.ZipFile(apk) as z:
  bundle=z.read('assets/index.android.bundle')
- for token in ['checkForUpdateAsync','fetchUpdateAsync','verseVIO', '#101828', '#E7B85C', '#5B6474', 'X-VerseCue-Session', 'Verse position','Reset to default','layout-preset','layout-set','layout-reset','layout-scene','layout-fit']:
+ for token in ['checkForUpdateAsync','fetchUpdateAsync','verseVIO', '#101828', '#E7B85C', '#5B6474', 'X-VerseCue-Session', 'Verse position','Reset to default','layout-preset','layout-set','layout-reset','layout-scene','layout-fit','phone-mic-start','/audio','Phone microphone','plan-up','plan-down']:
   check(token.encode() in bundle or token.encode('utf-16le') in bundle,'bundled JavaScript includes '+token)
  dex=b''.join(z.read(n) for n in z.namelist() if re.fullmatch(r'classes\d*\.dex',n))
  check(b'VerseCue remote requires a private LAN IPv4 address' in dex,'native private-address DNS validation retained')

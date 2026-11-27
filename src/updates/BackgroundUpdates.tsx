@@ -1,3 +1,4 @@
+import {isPhoneAudioActive} from '../audio/phoneActivity';
 import {useEffect} from 'react';
 import {AppState} from 'react-native';
 import * as Updates from 'expo-updates';
@@ -10,7 +11,7 @@ export function BackgroundUpdates() {
     let checking = false;
     let lastCheck = Date.now();
     const check = async () => {
-      if (checking || AppState.currentState !== 'active' || Date.now() - lastCheck < 6 * 60 * 60 * 1000) return;
+      if (checking || isPhoneAudioActive() || AppState.currentState !== 'active' || Date.now() - lastCheck < 10 * 60 * 1000) return;
       checking = true; lastCheck = Date.now();
       try {const result = await Updates.checkForUpdateAsync(); if (result.isAvailable) await Updates.fetchUpdateAsync();}
       catch {/* Offline controllers keep their last working, signed bundle. */}

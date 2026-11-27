@@ -6,7 +6,7 @@ const digest = data => createHash('sha256').update(data).digest();
 export async function prepare({source,output,baseUrl,keyFile,certificateFile,runtimeVersion,config,previous}) {
   const base = new URL(baseUrl.endsWith('/')?baseUrl:baseUrl+'/');
   if(base.protocol!=='https:'||base.hostname!=='github.com'||base.username||base.password||base.search||base.hash)throw new Error('Use an immutable public GitHub release asset base URL.');
-  if(!/^\d+\.\d+\.\d+$/.test(runtimeVersion))throw new Error('Use the installed native app runtime version.');
+  if(!/^\d+\.\d+\.\d+(?:-native\d+)?$/.test(runtimeVersion))throw new Error('Use the installed native app runtime version.');
   source=resolve(source);output=resolve(output);
   const privateKey=await readFile(keyFile);const certificate=new X509Certificate(await readFile(certificateFile));
   const metadata=JSON.parse(await readFile(join(source,'metadata.json'),'utf8'));
@@ -37,6 +37,6 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
   const [source,output,baseUrl,keyFile,previous]=process.argv.slice(2);
   if(!source||!output||!baseUrl||!keyFile)throw new Error('Usage: node tools/prepare-mobile-update.mjs <expo-export> <output> <GitHub-release-base-url> <update-private.pem> [previous-index.json]');
   const {expo}=JSON.parse(await readFile('app.json','utf8'));
-  const count=await prepare({source,output,baseUrl,keyFile,certificateFile:'assets/update-certificate.pem',runtimeVersion:expo.version,config:expo,previous});
+  const count=await prepare({source,output,baseUrl,keyFile,certificateFile:'assets/update-certificate.pem',runtimeVersion:typeof expo.runtimeVersion==='string'?expo.runtimeVersion:expo.version,config:expo,previous});
   console.log(`Prepared ${count} signed mobile updates. Upload every output asset to the immutable release URL; never upload the private key.`);
 }

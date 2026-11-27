@@ -2,6 +2,7 @@
 export type ThemeColors={ink:string;muted:string;blue:string;accentText:string;line:string;surface:string;back:string;sidebar:string;header:string;item:string;input:string;selection:string;danger:string;failure:string};
 export type RemoteTheme={name:string;dark:boolean;colors:ThemeColors};
 export const desktopPalettes:Record<string,RemoteTheme>={
+ "verseVIO Classic":{name:"verseVIO Classic",dark:true,colors:{ink:"#E8EEF9",muted:"#91A6C2",blue:"#E8C277",accentText:"#E8C277",line:"#30425B",surface:"#17283F",back:"#081323",sidebar:"#101D31",header:"#14233A",item:"#1A2B43",input:"#0D1B2E",selection:"#1A2B43",danger:"#FF9DAB",failure:"#432633"}},
   "verseVIO Dark": {
     "name": "verseVIO Dark",
     "dark": true,
@@ -344,7 +345,7 @@ export const desktopPalettes:Record<string,RemoteTheme>={
   }
 };
 export function resolveTheme(name?:string,remote?:RemoteTheme):RemoteTheme{
- const fallback=desktopPalettes[name||'']||desktopPalettes['Celestial Blue'];
+ const fallback=desktopPalettes[name||'']||desktopPalettes['verseVIO Classic'];
  if(!remote||remote.name!==name)return fallback;
  const colors={...fallback.colors};
  for(const key of Object.keys(colors) as (keyof ThemeColors)[]){const value=remote.colors?.[key];if(typeof value==='string'&&/^#[0-9a-f]{6}$/i.test(value))colors[key]=value;}

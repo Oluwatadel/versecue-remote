@@ -16,7 +16,7 @@ assert.equal(count,Object.keys(desktopPalettes).length);
 const base=resolveTheme('verseVIO Dark');assert.equal(resolveTheme('verseVIO Dark',{...base,colors:{...base.colors,back:'#123456'}}).colors.back,'#123456');
 assert.equal(resolveTheme('verseVIO Dark',{...base,colors:{...base.colors,back:'invalid'}}).colors.back,base.colors.back);
 assert.equal(resolveTheme('verseVIO Dark',{...base,name:'Another theme'}).colors.back,base.colors.back);
-assert.equal(resolveTheme().name,'Celestial Blue');assert.equal(resolveTheme('Unknown').name,'Celestial Blue');
+assert.equal(resolveTheme().name,'verseVIO Classic');assert.equal(resolveTheme('Unknown').name,'verseVIO Classic');
 console.log('PASS all '+count+' palettes match desktop sources, live palette overrides, invalid colours and older desktop fallbacks.');
 
 }

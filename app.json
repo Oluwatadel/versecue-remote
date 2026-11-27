@@ -2,10 +2,10 @@
   "expo": {
     "name": "verseVIO Remote",
     "slug": "versecue-remote",
-    "version": "1.2.1",
+    "version": "1.0.0",
     "orientation": "landscape",
     "icon": "./assets/versecue-logo.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.versecue.remote",
@@ -18,7 +18,7 @@
           "_versecue._tcp"
         ]
       },
-      "buildNumber": "7",
+      "buildNumber": "9",
       "requireFullScreen": true
     },
     "android": {
@@ -32,7 +32,7 @@
         "foregroundImage": "./assets/versecue-logo.png",
         "backgroundColor": "#ffffff"
       },
-      "versionCode": 7
+      "versionCode": 9
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -49,16 +49,28 @@
       "./plugins/withLocalRemoteNetwork.cjs",
       "./plugins/withWindowsBuildPaths.cjs",
       "expo-router",
-      "./plugins/withDirectLanDns.cjs"
+      "./plugins/withDirectLanDns.cjs",
+      [
+        "react-native-audio-api",
+        {
+          "iosMicrophonePermission": "Send your microphone audio to your paired verseVIO desktop when you choose Start.",
+          "iosBackgroundMode": false,
+          "androidPermissions": [
+            "android.permission.RECORD_AUDIO",
+            "android.permission.MODIFY_AUDIO_SETTINGS"
+          ],
+          "androidForegroundService": false,
+          "androidFSTypes": [],
+          "enableFFmpeg": false
+        }
+      ]
     ],
     "scheme": "versecue-remote",
     "platforms": [
       "ios",
       "android"
     ],
-    "runtimeVersion": {
-      "policy": "appVersion"
-    },
+    "runtimeVersion": "1.0.0-native8",
     "updates": {
       "url": "https://verse-cue-web.vercel.app/api/updates/mobile",
       "enabled": true,
