@@ -9,7 +9,8 @@ def check(ok,description):
  print('PASS '+description)
 badging=aapt('dump','badging',str(apk))
 check("application-label:'verseVIO Remote'" in badging,'verseVIO application name')
-check("versionCode='8'" in badging and "versionName='1.0.0'" in badging,'version 1.0.0 / build 8')
+config=json.loads(Path("app.json").read_text(encoding="utf-8"))["expo"]
+check(f"versionCode='{config['android']['versionCode']}'" in badging and f"versionName='{config['version']}'" in badging,"configured version and native build")
 check("native-code: 'arm64-v8a'" in badging,'ARM64 native package')
 check('application-debuggable' not in badging,'release app is not debuggable')
 manifest=aapt('dump','xmltree',str(apk),'AndroidManifest.xml')

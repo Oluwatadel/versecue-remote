@@ -18,7 +18,7 @@
           "_versecue._tcp"
         ]
       },
-      "buildNumber": "9",
+      "buildNumber": "11",
       "requireFullScreen": true
     },
     "android": {
@@ -32,7 +32,7 @@
         "foregroundImage": "./assets/versecue-logo.png",
         "backgroundColor": "#ffffff"
       },
-      "versionCode": 9
+      "versionCode": 11
     },
     "web": {
       "favicon": "./assets/favicon.png"

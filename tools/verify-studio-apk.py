@@ -6,7 +6,8 @@ apk=root/'android/app/build/outputs/apk/release/app-release.apk'
 sdk=Path.home()/'AppData/Local/Android/Sdk/build-tools/36.0.0'
 def run(*args):return subprocess.check_output([str(a) for a in args],text=True,encoding='utf-8',errors='replace')
 badging=run(sdk/'aapt.exe','dump','badging',apk)
-assert "versionCode='9'" in badging and "versionName='1.0.0'" in badging,badging[:250]
+config=json.loads((root/"app.json").read_text(encoding="utf-8"))["expo"]
+assert f"versionCode='{config['android']['versionCode']}'" in badging and f"versionName='{config['version']}'" in badging,badging[:250]
 manifest=run(sdk/'aapt.exe','dump','xmltree',apk,'AndroidManifest.xml')
 assert 'screenOrientation(0x0101001e)=(type 0x10)0x0' in manifest,'Landscape orientation missing'
 assert 'usesCleartextTraffic(0x010104ec)=(type 0x12)0x0' in manifest,'Global cleartext was enabled'
@@ -24,6 +25,6 @@ with zipfile.ZipFile(apk) as archive:
 signing=run(sdk/'apksigner.bat','verify','--print-certs',apk)
 expected='fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c'
 assert expected in signing,'Signing certificate differs from the installed preview'
-report={'version':'1.0.0','build':9,'platform':'Android arm64','sha256':hashlib.sha256(apk.read_bytes()).hexdigest(),'bytes':apk.stat().st_size,'bundleBytes':len(bundle),'signerSha256':expected,'checks':['landscape','JavaScript bundle included','existing signing identity','global cleartext disabled','scoped local-network security XML included','ACCESS_LOCAL_NETWORK permission'],'limits':['Physical phone not tested','iPhone installer not built']}
+report={'version':config['version'],'build':config['android']['versionCode'],'platform':'Android arm64','sha256':hashlib.sha256(apk.read_bytes()).hexdigest(),'bytes':apk.stat().st_size,'bundleBytes':len(bundle),'signerSha256':expected,'checks':['landscape','JavaScript bundle included','existing signing identity','global cleartext disabled','scoped local-network security XML included','ACCESS_LOCAL_NETWORK permission'],'limits':['Physical phone not tested','iPhone installer not built']}
 (root/'artifacts/studio-apk-verification.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
 print(json.dumps(report,indent=2))

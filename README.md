@@ -11,6 +11,7 @@ A separately installed Android/iPhone companion for VerseCue desktop, designed f
 | Window | Desktop functions available from the phone |
 | --- | --- |
 | Dashboard | Follow the latest transcript; start/pause desktop microphone; preview, bookmark, display or remove recent detections |
+| Countdown | Desktop timer start, pause, reset, duration/heading and confirmed display/hide; requires desktop 1.2.14+; background selected on desktop |
 | Bible | Translation selection; book, chapter and verse grids; reference lookup and text search; multiple verse preparation |
 | Songs | Search the desktop song library; select sections; preview, queue and display lyrics |
 | Slides | Choose imported presentations and slides; preview and display; next/previous through the deck |
